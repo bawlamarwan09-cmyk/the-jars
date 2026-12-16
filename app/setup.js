@@ -1,24 +1,7 @@
-export default function setup(T,g){
+export default function setup(T,g,catalog){
  const $=q=>document.querySelector(q), hero=$('#top'),jar=$('#jar'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // Prices in AED from The Jars Menu Final, pages 1 and 2.
- const products=[
- ['salads','Caesar Salad','chicken',45,39],
- ['salads','Garden Salad','salad',38,33],
- ['salads','Root Salad','root-salad',40,35],
- ['cakes','Carrot Cake (200)','carrot-cake',29.50,24.50],
- ['cakes','Chocolate Fudge Cake','chocolate',35,30],
- ['cheesecakes','Passion Fruit Cheesecake','passion',36,31],
- ['cheesecakes','Strawberry Cheesecake','cheese',35,30],
- ['cookies','Double Chocolate Cookies','dark',35,30],
- ['cookies','Oreo Chocolate Cookies','cookies',30,25],
- ['acai','Açaí Bowl (250 ml)','bowl',38,32],
- ['acai','Açaí Bowl (350 ml)','bowl',48,40],
- ['chia','Chia Pudding','berry',33,27],
- ['chia','Signature Chia','chia',40,33],
- ['brownies','Brownies','brownies',29.50,24.50],
- ['tiramisu','Tiramisu','tiramisu-menu',35,29]
- ];
- const categories=[['All','All'],['salads','Salads'],['cakes','Cakes'],['cheesecakes','Cheesecakes'],['cookies','Cookies'],['acai','Açaí'],['chia','Chia'],['brownies','Brownies'],['tiramisu','Tiramisu']];
+ const {products,categories}=catalog;
  const money=n=>'AED '+n.toFixed(2);
  let discounted=false;
  const categoryName=id=>categories.find(c=>c[0]===id)?.[1]||id;
@@ -43,7 +26,7 @@ export default function setup(T,g){
    $('#detail-category').textContent=categoryName(category);modal.showModal()
  });
  const visual=document.createElement('div');visual.className='product-visual';
- const img=new Image();img.loading='lazy';img.decoding='async';img.alt='';img.src=id+'.webp';visual.append(img)
+ const img=new Image();img.loading='lazy';img.decoding='async';img.alt=name;img.src=id+'.webp';visual.append(img)
  b.append(visual);
  const label=document.createElement('span');label.textContent=name;b.append(label);
  const cost=document.createElement('small');cost.className='price';cost.textContent=money(price(p));b.append(cost)
@@ -95,7 +78,7 @@ export default function setup(T,g){
  function slide(n){
    index=(n+total)%total;
    const [title,name,file,tint]=slides[index];
-   $('h1').textContent=title;
+   $('.flavour').textContent=title;
    $('strong').textContent=name;$('#count').textContent='0'+(index+1)+' — 0'+total;
    hero.style.setProperty('--tint',tint);
    cards.forEach((card,i)=>{
@@ -117,14 +100,14 @@ export default function setup(T,g){
  hero.onpointerup=e=>{if(start!=null&&Math.abs(e.clientX-start)>45){swiped=true;slide(index+(e.clientX<start?1:-1))}start=null;schedule()};
  document.addEventListener('keydown',e=>{if(modal.open||scrollY>hero.offsetHeight)return;if(e.key==='ArrowRight')slide(index+1);if(e.key==='ArrowLeft')slide(index-1)});
  if(reduced){$('.hint').textContent='Next flavour';jar.onclick=()=>slide(index+1);return}
- for(const el of [jar,$('h1')]){el.style.translate='none';g.set(el,{xPercent:-50,yPercent:-50,x:0,y:0})}
+ for(const el of [jar,$('.flavour')]){el.style.translate='none';g.set(el,{xPercent:-50,yPercent:-50,x:0,y:0})}
  g.to("#rail img",{y:'2%',duration:2,yoyo:true,repeat:-1,ease:'sine.inOut'});
  g.to('.orbit img',{y:18,rotation:10,duration:2.6,stagger:.24,repeat:-1,yoyo:true,ease:'sine.inOut'});
  hero.onpointermove=e=>{if(e.pointerType==="touch")return;const x=e.clientX/innerWidth-.5,y=e.clientY/hero.offsetHeight-.5;
  g.to("#rail",{rotationY:x*38,rotationX:-y*22,x:x*28,overwrite:'auto'});
  g.to('.orbit img',{x:-x*50,overwrite:'auto'})};
  hero.onpointerleave=()=>g.to("#rail",{rotationX:0,rotationY:0,x:0});
- addEventListener('scroll',()=>{if(scrollY<hero.offsetHeight){g.set("#rail",{y:scrollY*.17,rotation:scrollY*.023});g.set('h1',{y:scrollY*.32})}},{passive:true});
+ addEventListener('scroll',()=>{if(scrollY<hero.offsetHeight){g.set("#rail",{y:scrollY*.17,rotation:scrollY*.023});g.set('.flavour',{y:scrollY*.32})}},{passive:true});
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){g.from(e.target,{y:38,duration:.82,ease:'power3.out'});observer.unobserve(e.target)}}));
  document.querySelectorAll('h2,#story img,#events img').forEach(el=>observer.observe(el));
  jar.onclick=()=>{for(let i=0;i<32;i++){
