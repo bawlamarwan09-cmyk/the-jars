@@ -61,9 +61,9 @@ export default function setup(T,g){
  menu();
  let index=0,start,swiped=false;
  const slides=[
- ['Strawberry','Strawberry Cheesecake','hero','#ffd2d1'],
- ['Brownies','Brownies','jar0','#e6b48d'],
- ['Chia','Signature Chia','jar1','#d2dfff'],
+ ['Strawberry','Strawberry Cheesecake','cheese','#ffd2d1'],
+ ['Brownies','Brownies','brownies','#e6b48d'],
+ ['Chia','Signature Chia','chia','#d2dfff'],
  ['Tiramisu','Tiramisu','tiramisu','#efcdad'],
  ['Passion','Passion Fruit Cheesecake','passion','#ffe293'],
  ['Chocolate','Chocolate Fudge Cake','chocolate','#e4b29f'],

@@ -112,7 +112,12 @@ header{mix-blend-mode:multiply}
 #rail .right{transform:translateX(31vw) rotate(14deg) scale(.56);opacity:.9}
 #rail .offRight,#rail .offLeft{opacity:0;transform:translateX(61vw) scale(.28)}
 #rail .offLeft{transform:translateX(-61vw) scale(.28)}
-#rail .jar0,#rail .jar1{scale:1.12}
+#rail :is(.cheese,.brownies,.chia){position:absolute;inset:0;margin:auto;height:auto;width:100%;aspect-ratio:1;object-fit:fill;scale:1.55}
+#rail .cheese{clip-path:url(#cut-cheese)}
+#rail .chia{clip-path:url(#cut-chia);scale:1.49}
+#rail .brownies{clip-path:url(#cut-brownies);scale:.96}
+#rail .front:has(.cheese){transform:rotate(-10deg)}
+#rail .front:has(.chia){transform:rotate(6deg)}
 #rail .tiramisu,#rail .passion,#rail .chocolate{height:auto;aspect-ratio:1;object-fit:fill;position:absolute;left:0;top:50%;translate:0 -50%;scale:1.38}
 #rail .tiramisu{clip-path:url(#cut-tiramisu)}
 #rail .passion{clip-path:url(#cut-passion)}
