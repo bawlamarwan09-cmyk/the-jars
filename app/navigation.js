@@ -1,6 +1,6 @@
 'use client';
 import {useState,useEffect} from 'react';
-const links=[['/menu','Menu'],['/#events','Events'],['/#story','Our story']];
+const links=[['/menu','Menu'],['/events','Events'],['/about','Our story'],['/blog','Journal']];
 export function Header({groups,instagram}){
  const [open,set]=useState(false);
  useEffect(()=>{if(!open)return;const escape=e=>{if(e.key==='Escape'){set(false);document.querySelector('.burger')?.focus()}};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape)},[open])

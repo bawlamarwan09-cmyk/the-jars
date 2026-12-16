@@ -89,3 +89,39 @@
  .dish span,.dish a{font-size:13px}
 }
 @media(max-width:360px){.orderLink{padding:0 11px;font-size:12px}.orderLink span{display:none}.mast .brand{width:90px}}
+
+.mast nav{gap:clamp(14px,2vw,38px);white-space:nowrap}
+#details-link{display:block;text-decoration:underline;text-underline-offset:4px;margin:16px auto 22px}
+.dish .dishPhoto{margin:0;line-height:0}
+.dish h3 a{display:inline;font:inherit;text-decoration:none}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;text-align:left;margin:42px auto 64px}
+.spread>img,.picks img,.journal img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:24px}
+.spread h1{font-size:clamp(42px,5vw,80px);margin:0 0 18px;overflow-wrap:anywhere}
+.spread p{margin:18px 0 26px}
+.spread table{border-collapse:collapse;text-align:right;width:100%;margin:16px 0}
+.spread caption,.spread th:first-child{text-align:left}
+.spread caption{font-weight:bold;margin-bottom:8px}
+.spread td,.spread th{padding:10px 0;border-bottom:1px solid #710b1930}
+.buttons{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.picks>div,.journal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px;text-align:left}
+.picks>div:has(>a:last-child:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+.picks h3,.journal h2{font-size:clamp(26px,2.7vw,44px);line-height:1.07;margin:16px 0 10px}
+.journal span,.reading a{text-decoration:underline;text-underline-offset:4px}
+.feature .reading{max-width:730px;margin:60px auto}
+.feature .reading h2{font-size:clamp(31px,3.2vw,54px);margin-top:36px}
+.reading p{max-width:none}
+.reading blockquote{background:#fbe3d8;margin:18px 0;padding:26px;border-radius:20px;font:italic 23px/1.4 Georgia}
+.feature img{transition:transform .35s}
+.feature a:hover img{transform:translateY(-4px)}
+@media(max-width:865px){
+ .spread{grid-template-columns:1fr;gap:26px;margin:25px auto 40px;max-width:560px}
+ .spread>img{max-height:45svh;object-fit:contain;background:#fae7d4}
+ .spread table{font-size:14px}
+ .journal,.picks>div{gap:18px;grid-template-columns:1fr}
+ .journal a{margin-bottom:16px}
+ .picks h3{font-size:23px;overflow-wrap:anywhere}
+ .picks img{border-radius:14px}
+ .feature .reading{margin:38px auto}
+ .crumbs{gap:6px}
+ .crumbs a{font-size:13px}
+}

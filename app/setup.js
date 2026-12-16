@@ -10,7 +10,7 @@ export default function setup(T,g,catalog){
  const b=document.createElement('button'); b.textContent=text;b.onclick=click;$(parent).append(b);return b
  }
  const modal=$('dialog');
- $('#close').onclick=$('dialog a').onclick=()=>modal.close();
+ $('#close').onclick=$('dialog .pill').onclick=()=>modal.close();
  modal.onclick=e=>{if(e.target===modal)modal.close()};
  let current='All',expanded=false;
  function menu(filter='All',all=false){
@@ -22,7 +22,9 @@ export default function setup(T,g,catalog){
  const [category,name,id]=p;
  const b=button('#grid','',()=>{
    const photo=$('dialog img');photo.hidden=false;photo.alt=name;photo.src=id+'.webp';
-   $('h3').textContent=name;$('#detail-price').textContent=money(price(p));
+   const link=$('#details-link');
+   link.href=JSON.parse(modal.dataset.paths||'{}')[id]||'/menu';
+   $('dialog h3').textContent=name;$('#detail-price').textContent=money(price(p));
    $('#detail-category').textContent=categoryName(category);modal.showModal()
  });
  const visual=document.createElement('div');visual.className='product-visual';
