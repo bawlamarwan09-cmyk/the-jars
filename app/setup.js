@@ -2,21 +2,21 @@ export default function setup(T,g){
  const $=q=>document.querySelector(q), hero=$('#top'),jar=$('#jar'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  // Prices in AED from The Jars Menu Final, pages 1 and 2.
  const products=[
- ['salads','Caesar Salad',null,45,39],
- ['salads','Garden Salad',null,38,33],
- ['salads','Root Salad',null,40,35],
- ['cakes','Carrot Cake (200)',null,29.50,24.50],
- ['cakes','Chocolate Fudge Cake',null,35,30],
+ ['salads','Caesar Salad','chicken',45,39],
+ ['salads','Garden Salad','salad',38,33],
+ ['salads','Root Salad','root-salad',40,35],
+ ['cakes','Carrot Cake (200)','carrot-cake',29.50,24.50],
+ ['cakes','Chocolate Fudge Cake','chocolate',35,30],
  ['cheesecakes','Passion Fruit Cheesecake','passion',36,31],
  ['cheesecakes','Strawberry Cheesecake','cheese',35,30],
- ['cookies','Double Chocolate Cookies',null,35,30],
- ['cookies','Oreo Chocolate Cookies',null,30,25],
- ['acai','Açaí Bowl (250 ml)',null,38,32],
- ['acai','Açaí Bowl (350 ml)',null,48,40],
- ['chia','Chia Pudding',null,33,27],
+ ['cookies','Double Chocolate Cookies','dark',35,30],
+ ['cookies','Oreo Chocolate Cookies','cookies',30,25],
+ ['acai','Açaí Bowl (250 ml)','bowl',38,32],
+ ['acai','Açaí Bowl (350 ml)','bowl',48,40],
+ ['chia','Chia Pudding','berry',33,27],
  ['chia','Signature Chia','chia',40,33],
  ['brownies','Brownies','brownies',29.50,24.50],
- ['tiramisu','Tiramisu','tiramisu',35,29]
+ ['tiramisu','Tiramisu','tiramisu-menu',35,29]
  ];
  const categories=[['All','All'],['salads','Salads'],['cakes','Cakes'],['cheesecakes','Cheesecakes'],['cookies','Cookies'],['acai','Açaí'],['chia','Chia'],['brownies','Brownies'],['tiramisu','Tiramisu']];
  const money=n=>'AED '+n.toFixed(2);
@@ -38,14 +38,12 @@ export default function setup(T,g){
  for(const p of items.slice(0,all?undefined:6)){
  const [category,name,id]=p;
  const b=button('#grid','',()=>{
-   const photo=$('dialog img');photo.hidden=!id;
-   if(id)photo.src=id+'.webp';else photo.removeAttribute('src');
+   const photo=$('dialog img');photo.hidden=false;photo.alt=name;photo.src=id+'.webp';
    $('h3').textContent=name;$('#detail-price').textContent=money(price(p));
    $('#detail-category').textContent=categoryName(category);modal.showModal()
  });
  const visual=document.createElement('div');visual.className='product-visual';
- if(id){const img=new Image();img.loading='lazy';img.decoding='async';img.alt='';img.src=id+'.webp';visual.append(img)}
- else{visual.classList.add('no-photo');visual.textContent=categoryName(category)}
+ const img=new Image();img.loading='lazy';img.decoding='async';img.alt='';img.src=id+'.webp';visual.append(img)
  b.append(visual);
  const label=document.createElement('span');label.textContent=name;b.append(label);
  const cost=document.createElement('small');cost.className='price';cost.textContent=money(price(p));b.append(cost)
@@ -68,6 +66,7 @@ export default function setup(T,g){
  ['Chia','Signature Chia','jar1','#d2dfff'],
  ['Tiramisu','Tiramisu','tiramisu','#efcdad'],
  ['Passion','Passion Fruit Cheesecake','passion','#ffe293'],
+ ['Chocolate','Chocolate Fudge Cake','chocolate','#e4b29f'],
  ];
  const total=slides.length;
  let timer,paused=reduced,visible=true;
