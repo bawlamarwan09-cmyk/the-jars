@@ -14,7 +14,7 @@ export default function setup(T,g){
  const items=products.filter(p=>filter==='All'||p[2]===filter);
  for(const [id,name] of items.slice(0,all?undefined:6)){
  const b=button('#grid',name,()=>{$('dialog img').src=id+'.webp';$('h3').textContent=name;modal.showModal()});
- const img=new Image();img.alt='';img.src=id+'.webp';b.prepend(img)
+ const img=new Image();img.loading='lazy';img.decoding='async';img.alt='';img.src=id+'.webp';b.prepend(img)
  }
  $('#more').hidden=items.length<=6;
  $('#more').textContent=all?'Show less ↑':'See all jars ↓';
@@ -23,7 +23,7 @@ export default function setup(T,g){
  }
  for(const f of ['All','Desserts','Cookies','Chia','Salads'])button('#tabs',f,()=>menu(f));
  menu();
- let index=0,start;
+ let index=0,start,swiped=false;
  const slides=[['Strawberry','Strawberry Cheesecake','hero','#ffd2d1'],['Brownies','Brownies','jar0','#e6b48d'],['Chia','Signature Chia','jar1','#d2dfff']];
  slides.forEach(([title],i)=>button('#dots','',()=>slide(i)).setAttribute('aria-label',title));
  function slide(n){
@@ -38,13 +38,15 @@ export default function setup(T,g){
  }
  slide(0);
  $('#prev').onclick=()=>slide(index-1);$('#next').onclick=()=>slide(index+1);
- hero.onpointerdown=e=>start=e.clientX;
- hero.onpointerup=e=>{if(Math.abs(e.clientX-start)>55)slide(index+(e.clientX<start?1:-1))};
+ hero.onpointerdown=e=>{start=e.clientX;swiped=false};
+ hero.onpointercancel=()=>{start=null};
+ hero.addEventListener?.('click',e=>{if(swiped){e.preventDefault();e.stopPropagation();swiped=false}},true);
+ hero.onpointerup=e=>{if(start!=null&&Math.abs(e.clientX-start)>45){swiped=true;slide(index+(e.clientX<start?1:-1))}start=null};
  document.addEventListener('keydown',e=>{if(modal.open||scrollY>hero.offsetHeight)return;if(e.key==='ArrowRight')slide(index+1);if(e.key==='ArrowLeft')slide(index-1)});
- if(reduced){jar.onclick=()=>slide(index+1);return}
+ if(reduced){$('.hint').textContent='Next flavour';jar.onclick=()=>slide(index+1);return}
  g.to(photo,{y:'2%',duration:2,yoyo:true,repeat:-1,ease:'sine.inOut'});
  g.to('.orbit img',{y:18,rotation:10,duration:2.6,stagger:.24,repeat:-1,yoyo:true,ease:'sine.inOut'});
- hero.onpointermove=e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/hero.offsetHeight-.5;
+ hero.onpointermove=e=>{if(e.pointerType==="touch")return;const x=e.clientX/innerWidth-.5,y=e.clientY/hero.offsetHeight-.5;
  g.to(jar,{rotationY:x*38,rotationX:-y*22,x:x*28,overwrite:'auto'});
  g.to('.orbit img',{x:-x*50,overwrite:'auto'})};
  hero.onpointerleave=()=>g.to(jar,{rotationX:0,rotationY:0,x:0});
@@ -54,7 +56,10 @@ export default function setup(T,g){
  jar.onclick=()=>{for(let i=0;i<32;i++){
  const p=document.createElement('span');p.style='position:absolute;left:50%;top:48%;width:10px;height:8px;background:#ca7929;border-radius:36%;pointer-events:none;z-index:3';hero.append(p);
  g.to(p,{x:(Math.random()-.5)*innerWidth,y:(Math.random()-.55)*innerHeight,rotation:500,opacity:0,duration:1,onComplete:()=>p.remove()})}};
- const canvas=$('canvas'),ctx=canvas.getContext('webgl2',{alpha:true,antialias:true});if(!ctx)return;
+ const fallback=jar.onclick;
+ jar.onclick=()=>{
+ jar.onclick=fallback;
+ const canvas=$('canvas'),ctx=canvas.getContext('webgl2',{alpha:true,antialias:true});if(!ctx)return fallback();
  const renderer=new T.WebGLRenderer({canvas,context:ctx,alpha:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.1,3000);
  scene.add(new T.HemisphereLight(0xfff4db,0xb85312,1.8));const sun=new T.DirectionalLight(0xffebc7,3);sun.position.set(-1,2,1);scene.add(sun);
  function resize(){let w=hero.clientWidth,h=hero.clientHeight;renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setSize(w,h);camera.aspect=w/h;camera.position.z=h/2/Math.tan(Math.PI/8);camera.updateProjectionMatrix()}
@@ -68,4 +73,6 @@ export default function setup(T,g){
  for(const b of bits){b.position.copy(b.velocity).multiplyScalar(t);b.position.y-=660*t*t;b.rotation.set(t*6,t*9,b.size);b.scale.setScalar(b.size*Math.max(0,1-t*.6))}
  renderer.render(scene,camera);if(t<1.7)frame=requestAnimationFrame(draw)}
  frame=requestAnimationFrame(draw)}
+ jar.onclick();
+ }
 }
