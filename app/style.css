@@ -99,3 +99,6 @@ h1{font-size:18vw}
  h1{top:28%}
  .orbit img:first-child,.orbit img:nth-child(2){top:16%;width:12vw}
 }
+
+header{mix-blend-mode:multiply}
+.logo{filter:brightness(1.17)}

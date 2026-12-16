@@ -44,6 +44,7 @@ export default function setup(T,g){
  hero.onpointerup=e=>{if(start!=null&&Math.abs(e.clientX-start)>45){swiped=true;slide(index+(e.clientX<start?1:-1))}start=null};
  document.addEventListener('keydown',e=>{if(modal.open||scrollY>hero.offsetHeight)return;if(e.key==='ArrowRight')slide(index+1);if(e.key==='ArrowLeft')slide(index-1)});
  if(reduced){$('.hint').textContent='Next flavour';jar.onclick=()=>slide(index+1);return}
+ for(const el of [jar,$('h1')]){el.style.translate='none';g.set(el,{xPercent:-50,yPercent:-50,x:0,y:0})}
  g.to(photo,{y:'2%',duration:2,yoyo:true,repeat:-1,ease:'sine.inOut'});
  g.to('.orbit img',{y:18,rotation:10,duration:2.6,stagger:.24,repeat:-1,yoyo:true,ease:'sine.inOut'});
  hero.onpointermove=e=>{if(e.pointerType==="touch")return;const x=e.clientX/innerWidth-.5,y=e.clientY/hero.offsetHeight-.5;
