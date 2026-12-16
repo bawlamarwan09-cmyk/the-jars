@@ -136,3 +136,5 @@ header{mix-blend-mode:multiply}
  .orbit img:nth-child(3),.orbit img:nth-child(4){top:61%;width:12vw}
  #top .orbit img:last-child{display:none}
 }
+#pause{pointer-events:auto;position:relative;z-index:4}
+@media(max-width:360px){#menu h2{font-size:12vw}#dots button{width:32px}}
