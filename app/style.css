@@ -85,3 +85,17 @@ body:has(dialog[open]){overflow:hidden}
  .caption{bottom:4%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1{font-size:18vw}
+@media(max-width:700px){
+ header .pill{grid-area:1/2;justify-self:end}
+ header nav{grid-row:2}
+ h1{top:27%;font-size:17.8vw}
+ .orbit img:first-child,.orbit img:nth-child(2){top:15%;width:14vw}
+ #jar{top:49%}
+ .shadow{top:74%}
+ #grid img{transform:translateZ(0)}
+}
+@media(max-width:700px) and (max-height:725px){
+ h1{top:28%}
+ .orbit img:first-child,.orbit img:nth-child(2){top:16%;width:12vw}
+}
