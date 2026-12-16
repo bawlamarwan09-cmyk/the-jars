@@ -102,3 +102,37 @@ h1{font-size:18vw}
 
 header{mix-blend-mode:multiply}
 .logo{filter:brightness(1.17)}
+#top{--tint:#ffd2d1;background:radial-gradient(#fff5ec,transparent),var(--tint);transition:background-color .85s}
+#rail{position:absolute;inset:0;pointer-events:none;z-index:1;perspective:1200px}
+#rail button{position:absolute;left:50%;top:46%;width:min(43vw,63svh);height:63%;translate:-50% -50%;transition:transform .85s cubic-bezier(.22,.72,.22,1),opacity .65s;pointer-events:auto}
+#rail button:disabled{pointer-events:none}
+#rail img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 13px 10px #530b031a)}
+#rail .front{z-index:2;opacity:1;transform:rotate(-3deg)}
+#rail .left{transform:translateX(-31vw) rotate(-14deg) scale(.56);opacity:.9}
+#rail .right{transform:translateX(31vw) rotate(14deg) scale(.56);opacity:.9}
+#rail .offRight,#rail .offLeft{opacity:0;transform:translateX(61vw) scale(.28)}
+#rail .offLeft{transform:translateX(-61vw) scale(.28)}
+#rail .jar0,#rail .jar1{scale:1.12}
+#rail .tiramisu,#rail .passion,#rail .chocolate{height:auto;aspect-ratio:1;object-fit:fill;position:absolute;left:0;top:50%;translate:0 -50%;scale:1.38}
+#rail .tiramisu{clip-path:url(#cut-tiramisu)}
+#rail .passion{clip-path:url(#cut-passion)}
+#rail .chocolate{clip-path:url(#cut-chocolate)}
+#jar{width:min(32vw,50svh);height:57%}
+.caption{z-index:3;bottom:2.6%}
+.controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+#dots{margin:0}
+#pause{width:38px;height:38px;border:1px solid #79070960;border-radius:50%;font:700 14px Arial}
+.orbit img:nth-child(3),.orbit img:nth-child(4){top:65%;width:9vw}
+@media(max-width:700px){
+ #rail button{width:min(67vw,36svh);top:49%;height:40%}
+ #rail .left{transform:translateX(-44vw) rotate(-14deg) scale(.53)}
+ #rail .right{transform:translateX(44vw) rotate(14deg) scale(.53)}
+ #jar{width:56vw;height:40%}
+ .arrow{top:68%;width:40px;height:40px}
+ #rail .tiramisu,#rail .passion,#rail .chocolate{scale:1.42}
+ .caption{bottom:5.4%}
+ #dots button{width:36px}
+ .shadow{top:70%}
+ .orbit img:nth-child(3),.orbit img:nth-child(4){top:61%;width:12vw}
+ #top .orbit img:last-child{display:none}
+}

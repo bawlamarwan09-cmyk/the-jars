@@ -1,5 +1,5 @@
 export default function setup(T,g){
- const $=q=>document.querySelector(q), hero=$('#top'),jar=$('#jar'),photo=$('#jar img'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const $=q=>document.querySelector(q), hero=$('#top'),jar=$('#jar'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const products=[
  ['brownies','Brownies','Desserts'],['cookies','Chocolate Chip Cookies','Cookies'],['tiramisu','Tiramisu','Desserts'],['chia','Signature Chia','Chia'],['berry','Berry Chia','Chia'],['chicken','Chicken Salad','Salads'],['cheese','Strawberry Cheesecake','Desserts'],['dark','Chocolate Cookies','Cookies'],['chocolate','Chocolate Jar','Desserts'],['passion','Passion Fruit Cheesecake','Desserts'],['bowl','Fruit & Granola','Chia'],['salad','Garden Salad','Salads']];
  function button(parent,text,click){
@@ -24,34 +24,71 @@ export default function setup(T,g){
  for(const f of ['All','Desserts','Cookies','Chia','Salads'])button('#tabs',f,()=>menu(f));
  menu();
  let index=0,start,swiped=false;
- const slides=[['Strawberry','Strawberry Cheesecake','hero','#ffd2d1'],['Brownies','Brownies','jar0','#e6b48d'],['Chia','Signature Chia','jar1','#d2dfff']];
- slides.forEach(([title],i)=>button('#dots','',()=>slide(i)).setAttribute('aria-label',title));
- function slide(n){
- index=(n+3)%3;
- const [title,name,file,tint]=slides[index];
- $('h1').textContent=title;photo.src=file+'.webp';photo.alt=name;
- $('strong').textContent=name;$('#count').textContent='0'+(index+1)+' — 03';
- hero.style.setProperty('--tint',tint);
- document.querySelectorAll('.orbit img:nth-child(odd)').forEach(img=>{img.src=index===1?'crumb.webp':'straw.webp';});
- Array.from($('#dots').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
- if(!reduced)g.fromTo(photo,{rotation:-12,scale:.75},{rotation:index?-10:0,scale:1,duration:.68,ease:'back.out(1.5)',overwrite:true})
+ const slides=[
+ ['Strawberry','Strawberry Cheesecake','hero','#ffd2d1'],
+ ['Brownies','Brownies','jar0','#e6b48d'],
+ ['Chia','Signature Chia','jar1','#d2dfff'],
+ ['Tiramisu','Tiramisu','tiramisu','#efcdad'],
+ ['Passion','Passion Fruit Cheesecake','passion','#ffe293'],
+ ['Chocolate','Chocolate Jar','chocolate','#e4b29f']
+ ];
+ const total=slides.length;
+ let timer,paused=reduced,visible=true;
+ function schedule(){
+   clearTimeout(timer);
+   if(!paused&&visible&&!document.hidden&&!modal.open)
+     timer=setTimeout(()=>slide(index+1),4000);
  }
+ const pause=$('#pause');
+ function playback(){
+   pause.textContent=paused?'▶':'Ⅱ';
+   pause.setAttribute('aria-label',paused?'Play carousel':'Pause carousel');
+   schedule();
+ }
+ pause.onclick=()=>{paused=!paused;playback()};
+ document.addEventListener('visibilitychange',schedule);
+ modal.addEventListener('close',schedule);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{threshold:.35}).observe(hero);
+ const cards=slides.map(([title,name,file],i)=>{
+   button('#dots','',()=>slide(i)).setAttribute('aria-label',title);
+   const card=button('#rail','',()=>slide(i));
+   const img=new Image();img.alt=name;img.className=file;
+   if(i===0)img.fetchPriority='high';
+   img.src=file+'.webp';card.append(img);return card;
+ });
+ function slide(n){
+   index=(n+total)%total;
+   const [title,name,file,tint]=slides[index];
+   $('h1').textContent=title;
+   $('strong').textContent=name;$('#count').textContent='0'+(index+1)+' — 0'+total;
+   hero.style.setProperty('--tint',tint);
+   cards.forEach((card,i)=>{
+     const d=(i-index+total)%total;
+     card.className=d===0?'front':d===1?'right':d===total-1?'left':d===2?'offRight':'offLeft';
+     card.disabled=d!==1&&d!==total-1;
+     card.setAttribute('aria-hidden',String(card.disabled));
+   });
+   document.querySelectorAll('.orbit img:nth-child(odd)').forEach(img=>{img.src=index===0||index===2?'straw.webp':'crumb.webp';});
+   Array.from($('#dots').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+   schedule();
+ }
+ playback();
  slide(0);
  $('#prev').onclick=()=>slide(index-1);$('#next').onclick=()=>slide(index+1);
- hero.onpointerdown=e=>{start=e.clientX;swiped=false};
- hero.onpointercancel=()=>{start=null};
+ hero.onpointerdown=e=>{clearTimeout(timer);start=e.clientX;swiped=false};
+ hero.onpointercancel=()=>{start=null;schedule()};
  hero.addEventListener?.('click',e=>{if(swiped){e.preventDefault();e.stopPropagation();swiped=false}},true);
- hero.onpointerup=e=>{if(start!=null&&Math.abs(e.clientX-start)>45){swiped=true;slide(index+(e.clientX<start?1:-1))}start=null};
+ hero.onpointerup=e=>{if(start!=null&&Math.abs(e.clientX-start)>45){swiped=true;slide(index+(e.clientX<start?1:-1))}start=null;schedule()};
  document.addEventListener('keydown',e=>{if(modal.open||scrollY>hero.offsetHeight)return;if(e.key==='ArrowRight')slide(index+1);if(e.key==='ArrowLeft')slide(index-1)});
  if(reduced){$('.hint').textContent='Next flavour';jar.onclick=()=>slide(index+1);return}
  for(const el of [jar,$('h1')]){el.style.translate='none';g.set(el,{xPercent:-50,yPercent:-50,x:0,y:0})}
- g.to(photo,{y:'2%',duration:2,yoyo:true,repeat:-1,ease:'sine.inOut'});
+ g.to("#rail img",{y:'2%',duration:2,yoyo:true,repeat:-1,ease:'sine.inOut'});
  g.to('.orbit img',{y:18,rotation:10,duration:2.6,stagger:.24,repeat:-1,yoyo:true,ease:'sine.inOut'});
  hero.onpointermove=e=>{if(e.pointerType==="touch")return;const x=e.clientX/innerWidth-.5,y=e.clientY/hero.offsetHeight-.5;
- g.to(jar,{rotationY:x*38,rotationX:-y*22,x:x*28,overwrite:'auto'});
+ g.to("#rail",{rotationY:x*38,rotationX:-y*22,x:x*28,overwrite:'auto'});
  g.to('.orbit img',{x:-x*50,overwrite:'auto'})};
- hero.onpointerleave=()=>g.to(jar,{rotationX:0,rotationY:0,x:0});
- addEventListener('scroll',()=>{if(scrollY<hero.offsetHeight){g.set(jar,{y:scrollY*.17,rotation:scrollY*.023});g.set('h1',{y:scrollY*.32})}},{passive:true});
+ hero.onpointerleave=()=>g.to("#rail",{rotationX:0,rotationY:0,x:0});
+ addEventListener('scroll',()=>{if(scrollY<hero.offsetHeight){g.set("#rail",{y:scrollY*.17,rotation:scrollY*.023});g.set('h1',{y:scrollY*.32})}},{passive:true});
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){g.from(e.target,{y:38,duration:.82,ease:'power3.out'});observer.unobserve(e.target)}}));
  document.querySelectorAll('h2,#story img,#events img').forEach(el=>observer.observe(el));
  jar.onclick=()=>{for(let i=0;i<32;i++){

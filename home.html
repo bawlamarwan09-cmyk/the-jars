@@ -3,11 +3,17 @@
 <header><a href="#top"><img class="logo" src="logo.webp" alt="The Jars"></a><nav><a href="#menu">Our jars</a><a href="#events">Events</a><a href="#story">Our story</a></nav><a class="pill" href="#order">Order now ↗</a></header>
 <h1>Strawberry</h1>
 <div class="orbit"><img src="straw.webp" alt=""><img src="crumb.webp" alt=""><img src="straw.webp" alt=""><img src="crumb.webp" alt=""><img src="straw.webp" alt=""></div>
-<div class="shadow"></div><button id="jar" aria-label="Tap to scatter crumbs"><img fetchpriority="high" src="hero.webp" alt="Strawberry Cheesecake"></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="cut-tiramisu" clipPathUnits="objectBoundingBox"><path transform="scale(.00416667)" fill-rule="evenodd" d="M56 85 Q58 56 128 56 L130 46 Q90 34 99 25 Q105 18 144 37 L145 47 L133 48 L131 56 Q177 59 178 86 L175 167 C175 202 63 207 60 167 Z M102 27 Q116 27 130 37 Q126 41 102 27"/></clipPath>
+<clipPath id="cut-passion" clipPathUnits="objectBoundingBox"><path transform="scale(.00416667)" d="M57 81 C57 43 182 43 184 81 L180 160 C180 197 62 199 60 160 Z"/></clipPath>
+<clipPath id="cut-chocolate" clipPathUnits="objectBoundingBox"><path transform="scale(.00416667)" d="M62 82 C62 46 178 46 178 82 L175 156 C175 189 66 190 65 156 Z"/></clipPath>
+</defs></svg>
+<div id="rail" aria-label="Featured jars"></div>
+<div class="shadow"></div><button id="jar" aria-label="Tap to scatter crumbs"></button>
 <canvas aria-hidden="true"></canvas>
 <button class="arrow" id="prev" aria-label="Previous jar">‹</button><button class="arrow" id="next" aria-label="Next jar">›</button>
-<div class="caption"><strong aria-live="polite">Strawberry Cheesecake</strong><div id="dots"></div></div>
-<b id="count">01 — 03</b><i class="hint">Tap for crumbs</i>
+<div class="caption"><strong aria-live="off">Strawberry Cheesecake</strong><div class="controls"><div id="dots"></div><button id="pause" aria-label="Pause carousel">Ⅱ</button></div></div>
+<b id="count">01 — 06</b><i class="hint">Tap for crumbs</i>
 </section>
 <section id="menu"><h2>Pick your jar</h2><div id="tabs"></div><div id="grid"></div><button id="more" class="pill">See all jars ↓</button></section>
 <section id="story"><img loading="lazy" decoding="async" src="story.webp" alt="A chocolate chip cookie from The Jars"><article><h2>Little jar,<br>big delight.</h2><p>Crack open a brownie after lunch or grab a chia jar on your way out. All you need is a spoon.</p><a href="#menu">Find your favourite ↗</a></article></section>
